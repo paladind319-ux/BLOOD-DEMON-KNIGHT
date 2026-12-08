@@ -1,0 +1,22 @@
+
+name: Compilar BLOOD DEMON KNIGHT
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: make
+      - name: Guardar EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLOOD-DEMON-KNIGHT-PSP
+          path: EBOOT.PBP
